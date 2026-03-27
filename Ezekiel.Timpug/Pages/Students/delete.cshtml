@@ -1,0 +1,40 @@
+@page "/students/delete/{id}"
+@model Ezekiel.Timpug.Pages.Students.Delete
+
+<div class="card">
+  <div class="card-header">
+    Delete a Course
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">Delete a Course</h5>
+    <form method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" name="Id" value="@Model.Id" />
+        <div class="mb-3">
+            <label for="formFile" class="form-label">Course Code</label>
+            <input type="hidden" name="Id" value="@Model.Id" />
+            <input class="form-control" type="text" id="coursecode" name="CourseCode" value="@Model.CourseCode" disabled>
+        </div>
+        <div class="mb-3">
+            <label for="formFile" class="form-label">Course Name</label>
+            <input class="form-control" type="text" id="coursename" name="CourseName" value="@Model.CourseName" disabled>
+        </div>
+        <div class="mb-3">
+            <label for="formFile" class="form-label">Units</label>
+            <input class="form-control" type="number" id="units" name="Units" value="@Model.Units" disabled>
+        </div>
+        <div class="mb-3">
+            <label for="formFile" class="form-label">Department</label>
+            <input class="form-control" type="text" id="department" name="Department" value="@Model.Department" disabled>
+        </div>
+        <div class="mb-3">
+            <label for="formFile" class="form-label">Year Level</label>
+            <input class="form-control" type="number" id="yearlevel" name="YearLevel" value="@Model.YearLevel" disabled>
+        </div>
+        <div class="col-auto">
+            <input type="submit" class="btn btn-danger mb-3" value="Delete">
+            <a href="/Students" class="btn btn-secondary mb-3">Cancel</a>
+        </div>
+    </form>
+  </div>
+</div>

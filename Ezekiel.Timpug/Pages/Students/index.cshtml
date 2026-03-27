@@ -1,0 +1,140 @@
+@page "/students"
+@using Ezekiel.Timpug.Infrastructure.Models
+@model Ezekiel.Timpug.Pages.Students.Index
+
+
+
+<h1>Students Index Page</h1>
+
+<div class="input-group mb-3">
+    <a href="/students/create" class="btn btn-outline-secondary" type="button"><i class="bi bi-plus-circle"></i> Add New Course</a>
+</div>
+
+<div class="input-group mb-3">
+  <input id="keyword" type="text" class="form-control" placeholder="Search by CourseName, CourseCode, Department, YearLevel" 
+    aria-label="CourseName, CourseCode, Department, YearLevel" aria-describedby="basic-addon2" value="@Model.Keyword">
+  <div class="input-group-append">
+    <button class="btn btn-outline-secondary" type="button" onclick="search()"><i class="bi bi-search"></i></button>
+  </div>
+</div>
+
+<table class="table table-hover">
+ <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">CourseCode
+        <a href="~/students?sortBy=coursecode&sortOrder=desc" class="btn btn-sm btn-light">
+            <i class="bi bi-file-arrow-down-fill"></i>
+        </a>
+        <a href="~/students?sortBy=coursecode&sortOrder=asc" class="btn btn-sm btn-light">
+            <i class="bi bi-file-arrow-up-fill"></i>
+        </a>
+      </th>
+      <th scope="col">CourseName
+        <a href="~/students?sortBy=coursename&sortOrder=desc" class="btn btn-sm btn-light">
+            <i class="bi bi-file-arrow-down-fill"></i>
+        </a>
+        <a href="~/students?sortBy=coursename&sortOrder=asc" class="btn btn-sm btn-light">
+            <i class="bi bi-file-arrow-up-fill"></i>
+        </a>
+      </th>
+      <th scope="col">Units
+        <a href="~/students?sortBy=Units&sortOrder=desc" class="btn btn-sm btn-light">
+            <i class="bi bi-file-arrow-down-fill"></i>
+        </a>
+        <a href="~/students?sortBy=Units&sortOrder=asc" class="btn btn-sm btn-light">
+            <i class="bi bi-file-arrow-up-fill"></i>
+        </a>
+      </th>
+      <th scope="col">Department
+        <a href="~/students?sortBy=Department&sortOrder=desc" class="btn btn-sm btn-light">
+            <i class="bi bi-file-arrow-down-fill"></i>
+        </a>
+        <a href="~/students?sortBy=Department&sortOrder=asc" class="btn btn-sm btn-light">
+            <i class="bi bi-file-arrow-up-fill"></i>
+        </a>
+      </th>
+      <th scope="col">YearLevel
+        <a href="~/students?sortBy=YearLevel&sortOrder=desc" class="btn btn-sm btn-light">
+            <i class="bi bi-file-arrow-down-fill"></i>
+        </a>
+        <a href="~/students?sortBy=YearLevel&sortOrder=asc" class="btn btn-sm btn-light">
+            <i class="bi bi-file-arrow-up-fill"></i>
+        </a>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    @{  
+        int row = ((Model.PageIndex ?? 1) - 1) * (Model.PageSize ?? 5) + 1;
+        foreach(Ezekiel.Timpug.Infrastructure.Models.Course student in Model.Courses)
+        {
+            <tr>
+            <th scope="row">@row</th>
+            <td>@student.CourseCode</td>
+            <td>@student.CourseName</td>
+            <td>@student.Units</td>
+            <td>@student.Department</td>
+            <td>@student.YearLevel</td>
+            <td>
+                <a href="~/Students/update/@student.Id" class="btn btn-sm btn-outline-primary">
+                  <i class="bi bi-pencil-square"></i>
+                </a>
+                <a href="~/Students/delete/@student.Id" class="btn btn-sm btn-outline-danger">
+                  <i class="bi bi-trash"></i>
+                </a>             
+              </td>
+            </tr>
+            row++;
+        } 
+    }       
+  </tbody>
+</table>
+
+@{
+  if(Model.Courses.Count > 0)
+  {
+    <nav aria-label="Page navigation example">
+      <ul class="pagination">
+        @{
+         <li class="page-item"><a class="page-link" href="~/students?pageSize=@this.Model.PageSize&pageIndex=1&sortBy=@this.Model.SortBy&sortOrder=@this.Model.SortOrder&keyword=@this.Model.Keyword">First</a></li>         
+          if(this.Model.PageIndex > 1)
+          {
+            <li class="page-item">
+              <a class="page-link" href="~/students?pageSize=@this.Model.PageSize&pageIndex=@(this.Model.PageIndex-1)&sortBy=@this.Model.SortBy&sortOrder=@this.Model.SortOrder&keyword=@this.Model.Keyword" aria-label="Previous">
+                <span aria-hidden="true">&laquo;</span>
+              </a>
+            </li>
+          }
+        }
+
+        <li class="page-item"><a class="page-link" href="#" aria-disabled="true" disabled>@this.Model.PageIndex</a></li>
+
+        @{
+          if(this.Model.PageIndex < this.Model.TotalPages)
+          {
+            <li class="page-item">
+              <a class="page-link" href="~/students?pageSize=@this.Model.PageSize&pageIndex=@(this.Model.PageIndex+1)&sortBy=@this.Model.SortBy&sortOrder=@this.Model.SortOrder&keyword=@this.Model.Keyword" aria-label="Next">
+                <span aria-hidden="true">&raquo;</span>
+              </a>
+            </li>
+          }
+        <li class="page-item"><a class="page-link" href="~/students?pageSize=@this.Model.PageSize&pageIndex=@this.Model.TotalPages&sortBy=@this.Model.SortBy&sortOrder=@this.Model.SortOrder&keyword=@this.Model.Keyword">Last</a></li>
+        }
+      </ul>
+    </nav>
+  }
+}
+<script>
+    function search(){
+        window.location.href = `Students?keyword=${document.getElementById("keyword").value}`;
+    }
+
+    document.getElementById("keyword")
+        .addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault(); // prevent form submit
+                search();
+            }
+    });    
+</script>

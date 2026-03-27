@@ -1,0 +1,37 @@
+@page "/students/create"
+@model Ezekiel.Timpug.Pages.Students.Create
+
+<div class="card">
+  <div class="card-header">
+    Create a new Student
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">Create a new Student</h5>
+    <form class="row g-3" method="post">
+        <div class="mb-3">
+            <label for="formFile" class="form-label">CourseCode</label>
+            <input class="form-control" type="text" id="coursecode" name="CourseCode">
+        </div>
+        <div class="mb-3">
+            <label for="formFile" class="form-label">CourseName</label>
+            <input class="form-control" type="text" id="coursename" name="CourseName">
+        </div>
+        <div class="mb-3">
+            <label for="formFile" class="form-label">Units</label>
+            <input class="form-control" type="number" id="units" name="Units">
+        </div>
+        <div class="mb-3">
+            <label for="formFile" class="form-label">Department</label>
+            <input class="form-control" type="text" id="department" name="Department">
+        </div>
+        <div class="mb-3">
+            <label for="formFile" class="form-label">YearLevel</label>
+            <input class="form-control" type="text" id="yearlevel" name="YearLevel">
+        </div>
+       <div class="col-auto">
+            <input type="submit" class="btn btn-primary mb-3" value="Create">
+            <a href="/Students" class="btn btn-secondary mb-3">Cancel</a>
+        </div>
+    </form>
+  </div>
+</div>
